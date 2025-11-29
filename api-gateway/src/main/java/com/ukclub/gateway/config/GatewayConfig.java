@@ -38,6 +38,19 @@ public class GatewayConfig {
                         .path(GatewayConstants.ROUTE_PATH_MEMBERSHIP_REGISTER)
                         .uri(memberServiceUrl))
                 
+                // OTP Endpoints - Public
+                .route(GatewayConstants.ROUTE_ID_SEND_OTP, r -> r
+                        .path(GatewayConstants.ROUTE_PATH_SEND_OTP)
+                        .uri(memberServiceUrl))
+                
+                .route(GatewayConstants.ROUTE_ID_VERIFY_OTP, r -> r
+                        .path(GatewayConstants.ROUTE_PATH_VERIFY_OTP)
+                        .uri(memberServiceUrl))
+                
+                .route(GatewayConstants.ROUTE_ID_RESEND_OTP, r -> r
+                        .path(GatewayConstants.ROUTE_PATH_RESEND_OTP)
+                        .uri(memberServiceUrl))
+                
                 // Get Approved Members - Public
                 .route(GatewayConstants.ROUTE_ID_MEMBERS_PUBLIC, r -> r
                         .path(GatewayConstants.ROUTE_PATH_MEMBERS)
@@ -82,6 +95,24 @@ public class GatewayConfig {
                 // Club Details - Public
                 .route(GatewayConstants.ROUTE_ID_CLUB_DETAILS, r -> r
                         .path(GatewayConstants.ROUTE_PATH_CLUB_DETAILS)
+                        .uri(memberServiceUrl))
+                
+                // Password Reset Endpoints - Public
+                .route(GatewayConstants.ROUTE_ID_FORGOT_PASSWORD, r -> r
+                        .path(GatewayConstants.ROUTE_PATH_FORGOT_PASSWORD)
+                        .uri(memberServiceUrl))
+                
+                .route(GatewayConstants.ROUTE_ID_VERIFY_RESET_OTP, r -> r
+                        .path(GatewayConstants.ROUTE_PATH_VERIFY_RESET_OTP)
+                        .uri(memberServiceUrl))
+                
+                .route(GatewayConstants.ROUTE_ID_RESET_PASSWORD, r -> r
+                        .path(GatewayConstants.ROUTE_PATH_RESET_PASSWORD)
+                        .uri(memberServiceUrl))
+                
+                // Change Password - Protected (JWT Required)
+                .route(GatewayConstants.ROUTE_ID_CHANGE_PASSWORD, r -> r
+                        .path(GatewayConstants.ROUTE_PATH_CHANGE_PASSWORD)
                         .uri(memberServiceUrl))
                 
                 // Admin Member Management - Protected (JWT Required)
@@ -140,6 +171,15 @@ public class GatewayConfig {
                 // Admin Contact Messages - Protected (JWT Required, Admin/Manager Only)
                 .route(GatewayConstants.ROUTE_ID_ADMIN_CONTACT_MESSAGES, r -> r
                         .path(GatewayConstants.ROUTE_PATH_ADMIN_CONTACT_MESSAGES)
+                        .uri(memberServiceUrl))
+                
+                // Profile Update Endpoints - Protected (JWT Required, All Authenticated Users)
+                .route(GatewayConstants.ROUTE_ID_ADMIN_UPDATE_PROFILE, r -> r
+                        .path(GatewayConstants.ROUTE_PATH_ADMIN_UPDATE_PROFILE)
+                        .uri(memberServiceUrl))
+                
+                .route(GatewayConstants.ROUTE_ID_ADMIN_UPDATE_PROFILE_PICTURE, r -> r
+                        .path(GatewayConstants.ROUTE_PATH_ADMIN_UPDATE_PROFILE_PICTURE)
                         .uri(memberServiceUrl))
                 
                 .build();

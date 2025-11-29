@@ -15,6 +15,9 @@ public class GatewayConstants {
     public static final List<String> PUBLIC_ENDPOINTS = Arrays.asList(
             "/api/login",
             "/api/membership/register",
+            "/api/membership/send-otp",
+            "/api/membership/verify-otp",
+            "/api/membership/resend-otp",
             "/api/members",
             "/api/contact",
             "/api/upload/profile-picture",
@@ -23,7 +26,10 @@ public class GatewayConstants {
             "/api/club-details",
             "/api/club-images/",
             "/api/profile-pictures/",
-            "/api/club-logos/"
+            "/api/club-logos/",
+            "/api/auth/forgot-password",
+            "/api/auth/verify-reset-otp",
+            "/api/auth/reset-password"
     );
 
     // JWT Authentication constants
@@ -62,6 +68,9 @@ public class GatewayConstants {
     // Route Paths - Public Endpoints
     public static final String ROUTE_PATH_LOGIN = "/api/login";
     public static final String ROUTE_PATH_MEMBERSHIP_REGISTER = "/api/membership/register";
+    public static final String ROUTE_PATH_SEND_OTP = "/api/membership/send-otp";
+    public static final String ROUTE_PATH_VERIFY_OTP = "/api/membership/verify-otp";
+    public static final String ROUTE_PATH_RESEND_OTP = "/api/membership/resend-otp";
     public static final String ROUTE_PATH_MEMBERS = "/api/members";
     public static final String ROUTE_PATH_CONTACT = "/api/contact";
     public static final String ROUTE_PATH_UPLOAD_PROFILE_PICTURE = "/api/upload/profile-picture";
@@ -72,6 +81,12 @@ public class GatewayConstants {
     public static final String ROUTE_PATH_CLUB_LOGOS = "/api/club-logos/**";
     public static final String ROUTE_PATH_CLUB_IMAGES_STATIC = "/club-images/**";
     public static final String ROUTE_PATH_CLUB_DETAILS = "/api/club-details";
+    
+    // Route Paths - Password Reset Endpoints
+    public static final String ROUTE_PATH_FORGOT_PASSWORD = "/api/auth/forgot-password";
+    public static final String ROUTE_PATH_VERIFY_RESET_OTP = "/api/auth/verify-reset-otp";
+    public static final String ROUTE_PATH_RESET_PASSWORD = "/api/auth/reset-password";
+    public static final String ROUTE_PATH_CHANGE_PASSWORD = "/api/auth/change-password";
     
     // Route Paths - Admin Endpoints
     public static final String ROUTE_PATH_ADMIN_PENDING_MEMBERS = "/api/admin/pending-members";
@@ -88,10 +103,15 @@ public class GatewayConstants {
     public static final String ROUTE_PATH_ADMIN_PROMOTE_MANAGER = "/api/admin/promote-manager/**";
     public static final String ROUTE_PATH_ADMIN_AUDIT_LOGS = "/api/admin/audit-logs";
     public static final String ROUTE_PATH_ADMIN_CONTACT_MESSAGES = "/api/admin/contact-messages/**";
+    public static final String ROUTE_PATH_ADMIN_UPDATE_PROFILE = "/api/admin/profile";
+    public static final String ROUTE_PATH_ADMIN_UPDATE_PROFILE_PICTURE = "/api/admin/profile-picture";
     
     // Route IDs
     public static final String ROUTE_ID_USER_LOGIN = "user-login";
     public static final String ROUTE_ID_MEMBER_REGISTER = "member-register";
+    public static final String ROUTE_ID_SEND_OTP = "send-otp";
+    public static final String ROUTE_ID_VERIFY_OTP = "verify-otp";
+    public static final String ROUTE_ID_RESEND_OTP = "resend-otp";
     public static final String ROUTE_ID_MEMBERS_PUBLIC = "members-public";
     public static final String ROUTE_ID_CONTACT = "contact";
     public static final String ROUTE_ID_CLUB_IMAGES = "club-images";
@@ -102,6 +122,10 @@ public class GatewayConstants {
     public static final String ROUTE_ID_PROFILE_PICTURES_API = "profile-pictures-api";
     public static final String ROUTE_ID_CLUB_LOGOS_API = "club-logos-api";
     public static final String ROUTE_ID_CLUB_DETAILS = "club-details";
+    public static final String ROUTE_ID_FORGOT_PASSWORD = "forgot-password";
+    public static final String ROUTE_ID_VERIFY_RESET_OTP = "verify-reset-otp";
+    public static final String ROUTE_ID_RESET_PASSWORD = "reset-password";
+    public static final String ROUTE_ID_CHANGE_PASSWORD = "change-password";
     public static final String ROUTE_ID_ADMIN_PENDING_MEMBERS = "admin-pending-members";
     public static final String ROUTE_ID_ADMIN_APPROVE_MEMBER = "admin-approve-member";
     public static final String ROUTE_ID_ADMIN_REJECT_MEMBER = "admin-reject-member";
@@ -116,6 +140,8 @@ public class GatewayConstants {
     public static final String ROUTE_ID_ADMIN_PROMOTE_MANAGER = "admin-promote-manager";
     public static final String ROUTE_ID_ADMIN_AUDIT_LOGS = "admin-audit-logs";
     public static final String ROUTE_ID_ADMIN_CONTACT_MESSAGES = "admin-contact-messages";
+    public static final String ROUTE_ID_ADMIN_UPDATE_PROFILE = "admin-update-profile";
+    public static final String ROUTE_ID_ADMIN_UPDATE_PROFILE_PICTURE = "admin-update-profile-picture";
     
     // Filter order (higher priority = lower number)
     public static final int JWT_FILTER_ORDER = -100;
